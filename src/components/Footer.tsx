@@ -27,9 +27,9 @@ const Footer: React.FC<FooterProps> = ({ language }) => {
     de: {
       company: 'GL GRÜNE LOGISTIK UND REINIGUNGSDIENSTE',
       description: 'Revolutionäre nachhaltige Logistiklösungen, angetrieben von unserem Engagement für Umweltverantwortung und modernste Technologie.',
-      address: 'Grüne Straße 123, Öko-Stadt, ÖC 12345',
-      phone: '+49 (0) 30 123-GRÜN',
-      email: 'hallo@grünlieferung.de',
+      address: 'North Rhine Westphalia Dusseldorf',
+      phone: '+49 176 43610305',
+      email: 'deg@gl-logistik-reinigung.de',
       openingHours: {
         title: 'Öffnungszeiten',
         weekdays: 'Montag bis Freitag: 8:00 - 18:00 Uhr',
@@ -100,9 +100,9 @@ const Footer: React.FC<FooterProps> = ({ language }) => {
     en: {
       company: 'GL GRÜNE LOGISTIK UND REINIGUNGSDIENSTE',
       description: 'Revolutionary sustainable logistics solutions powered by our commitment to environmental responsibility and cutting-edge technology.',
-      address: '123 Green Street, Eco City, EC 12345',
+      address: 'North Rhine Westphalia Dusseldorf',
       phone: '+49 176 43610305',
-      email: 'hello@glgunelogistik.de',
+      email: 'deg@gl-logistik-reinigung.de',
       openingHours: {
         title: 'Opening Hours',
         weekdays: 'Monday to Friday: 8:00 AM - 6:00 PM',

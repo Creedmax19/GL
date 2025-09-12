@@ -47,10 +47,10 @@ const NavigationHeader: React.FC<NavigationHeaderProps> = ({ onQuoteClick, langu
 
   const translations = {
     de: {
-      phone: '+49 (0) 30 123-GRÜN',
-      email: 'hallo@grünlieferung.de',
+      phone: '+49 176 43610305',
+      email: 'deg@gl-logistik-reinigung.de',
       admin: 'Admin',
-      serving: 'Deutschlandweit verfügbar',
+      serving: 'North Rhine Westphalia Dusseldorf',
       services: 'Dienstleistungen',
       logistics: 'Logistik',
       cleaning: 'Reinigung',
@@ -60,10 +60,10 @@ const NavigationHeader: React.FC<NavigationHeaderProps> = ({ onQuoteClick, langu
       getQuote: 'Angebot erhalten'
     },
     en: {
-      phone: '+49 (0) 30 123-GREEN',
-      email: 'hello@greendelivery.de',
+      phone: '+49 176 43610305',
+      email: 'deg@gl-logistik-reinigung.de',
       admin: 'Admin',
-      serving: 'Available across Germany',
+      serving: 'North Rhine Westphalia Dusseldorf',
       services: 'Services',
       logistics: 'Logistics',
       cleaning: 'Cleaning',

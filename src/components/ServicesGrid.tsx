@@ -1,17 +1,22 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Truck, Package, UtensilsCrossed, Sparkles, Home, MapPin, Clock, Shield } from 'lucide-react';
+import { Package, UtensilsCrossed, Sparkles, Home, MapPin, Clock, Shield } from 'lucide-react';
+import QuoteModal from './QuoteModal';
 
 interface ServicesGridProps {
   language: 'de' | 'en';
 }
 
 const ServicesGrid: React.FC<ServicesGridProps> = ({ language }) => {
-  const [ref, inView] = useInView({
+  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState('');
+  const [inViewRef, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1,
   });
+  
+  const containerRef = React.useRef<HTMLDivElement>(null);
 
   const translations = {
     de: {
@@ -28,8 +33,8 @@ const ServicesGrid: React.FC<ServicesGridProps> = ({ language }) => {
           description: 'Intelligente Routenoptimierung und Echtzeit-Tracking für nachhaltigen Versand'
         },
         food: {
-          title: 'Essenslieferung',
-          description: 'Vom Bauernhof zum Tisch Lieferung mit biologisch abbaubarer Verpackung und Elektrofahrrädern'
+          title: 'Zustelldienste',
+          description: 'In Anerkennung der entscheidenden Bedeutung pünktlicher Lieferungen umfassen unsere Logistikdienstleistungen: Kurierdienste, Essenslieferungen und mehr.'
         },
         cleaning: {
           title: 'Reinigungsdienste',
@@ -59,8 +64,8 @@ const ServicesGrid: React.FC<ServicesGridProps> = ({ language }) => {
           description: 'Smart route optimization and real-time tracking for sustainable shipping'
         },
         food: {
-          title: 'Food Delivery',
-          description: 'Farm-to-table delivery with biodegradable packaging and electric bikes'
+          title: 'Delivery Services',
+          description: 'Recognizing the crucial importance of timely deliveries, our logistics services include: courier services, food delivery services, and more.'
         },
         cleaning: {
           title: 'Cleaning Services',
@@ -87,6 +92,7 @@ const ServicesGrid: React.FC<ServicesGridProps> = ({ language }) => {
       description: t.services.moving.description,
       color: 'from-emerald-500 to-teal-500',
       delay: 0.1,
+      type: 'moving'
     },
     {
       icon: MapPin,
@@ -94,6 +100,7 @@ const ServicesGrid: React.FC<ServicesGridProps> = ({ language }) => {
       description: t.services.logistics.description,
       color: 'from-teal-500 to-cyan-500',
       delay: 0.2,
+      type: 'logistics'
     },
     {
       icon: UtensilsCrossed,
@@ -101,6 +108,7 @@ const ServicesGrid: React.FC<ServicesGridProps> = ({ language }) => {
       description: t.services.food.description,
       color: 'from-lime-500 to-emerald-500',
       delay: 0.3,
+      type: 'food'
     },
     {
       icon: Sparkles,
@@ -108,125 +116,109 @@ const ServicesGrid: React.FC<ServicesGridProps> = ({ language }) => {
       description: t.services.cleaning.description,
       color: 'from-emerald-500 to-lime-500',
       delay: 0.4,
+      type: 'cleaning'
     },
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
   const itemVariants = {
-    hidden: { opacity: 0, y: 50 },
+    hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
         duration: 0.6,
-        ease: "easeOut",
-      },
-    },
+        ease: "easeOut"
+      }
+    }
   };
 
   return (
-    <section className="py-20 bg-slate-900" ref={ref}>
+    <section className="py-20 bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900" id="services">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6" id="services">
-            {t.title} <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-lime-400">{t.titleHighlight}</span>
+        <div className="text-center mb-16">
+          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-lime-400">
+              {t.title} {t.titleHighlight}
+            </span>
           </h2>
-          <p className="text-xl text-slate-300 max-w-3xl mx-auto">
+          <p className="text-xl text-emerald-100 max-w-3xl mx-auto">
             {t.subtitle}
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          animate={inView ? "visible" : "hidden"}
-        >
-          {services.map((service, index) => (
-            <motion.div
-              key={service.title}
-              className="group relative"
-              variants={itemVariants}
-              whileHover={{ y: -10, scale: 1.02 }}
-              transition={{ duration: 0.3 }}
-            >
-              <div className="relative bg-slate-800 rounded-2xl p-8 h-full border border-slate-700 hover:border-emerald-500/50 transition-all duration-300 overflow-hidden">
-                {/* Background Gradient on Hover */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}></div>
-                
-                {/* Icon Container */}
-                <motion.div
-                  className={`relative w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br ${service.color} flex items-center justify-center`}
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.6 }}
+        <div ref={inViewRef}>
+          <motion.div
+            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8"
+            initial="hidden"
+            animate={inView ? "visible" : "hidden"}
+          >
+            {services.map((service, index) => (
+              <motion.div
+                key={service.title}
+                className="group relative bg-slate-800/50 backdrop-blur-sm p-6 rounded-xl border border-slate-700/50 hover:border-emerald-500/30 transition-all duration-300"
+                variants={itemVariants}
+                transition={{ 
+                  delay: index * 0.1,
+                  duration: 0.3 
+                }}
+                whileHover={{ y: -10, scale: 1.02 }}
+              >
+                <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-4 bg-gradient-to-r ${service.color}`}>
+                  <service.icon className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2">{service.title}</h3>
+                <p className="text-slate-300 mb-4">{service.description}</p>
+                <button 
+                  className="w-full py-2 px-4 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-teal-500 hover:to-emerald-500 text-white font-medium rounded-lg transition-all duration-300 transform hover:scale-105"
+                  onClick={() => {
+                    setSelectedService(service.type);
+                    setIsQuoteModalOpen(true);
+                  }}
                 >
-                  <service.icon className="w-8 h-8 text-white" />
-                </motion.div>
-
-                <h3 className="text-xl font-semibold text-white mb-4 text-center">
-                  {service.title}
-                </h3>
-                
-                <p className="text-slate-300 text-center leading-relaxed">
-                  {service.description}
-                </p>
-
-                {/* Hover Effect Indicator */}
-                <motion.div
-                  className="absolute bottom-4 left-1/2 w-0 h-1 bg-gradient-to-r from-emerald-400 to-lime-400 group-hover:w-16 transition-all duration-300"
-                  style={{ transform: 'translateX(-50%)' }}
-                ></motion.div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+                  {language === 'de' ? 'Angebot anfordern' : 'Get Quote'}
+                </button>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
 
         {/* Additional Features */}
         <motion.div
-          className="mt-16 grid sm:grid-cols-3 gap-8"
+          className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8"
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <div className="text-center">
-            <div className="inline-flex items-center justify-center w-12 h-12 bg-emerald-500/20 rounded-full mb-4">
-              <Package className="w-6 h-6 text-emerald-400" />
+          <div className="bg-slate-800/50 backdrop-blur-sm p-6 rounded-xl border border-slate-700/50 hover:border-emerald-500/30 transition-all duration-300 text-center">
+            <div className="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center mb-4 mx-auto border border-emerald-500/20">
+              <Clock className="w-6 h-6 text-emerald-400" />
             </div>
             <h4 className="text-lg font-semibold text-white mb-2">{t.features.sameDay}</h4>
             <p className="text-slate-300">{t.features.sameDayDesc}</p>
           </div>
-          
-          <div className="text-center">
-            <div className="inline-flex items-center justify-center w-12 h-12 bg-teal-500/20 rounded-full mb-4">
-              <Clock className="w-6 h-6 text-teal-400" />
+          <div className="bg-slate-800/50 backdrop-blur-sm p-6 rounded-xl border border-slate-700/50 hover:border-emerald-500/30 transition-all duration-300 text-center">
+            <div className="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center mb-4 mx-auto border border-emerald-500/20">
+              <MapPin className="w-6 h-6 text-emerald-400" />
             </div>
             <h4 className="text-lg font-semibold text-white mb-2">{t.features.tracking}</h4>
             <p className="text-slate-300">{t.features.trackingDesc}</p>
           </div>
-          
-          <div className="text-center">
-            <div className="inline-flex items-center justify-center w-12 h-12 bg-lime-500/20 rounded-full mb-4">
-              <Shield className="w-6 h-6 text-lime-400" />
+          <div className="bg-slate-800/50 backdrop-blur-sm p-6 rounded-xl border border-slate-700/50 hover:border-emerald-500/30 transition-all duration-300 text-center">
+            <div className="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center mb-4 mx-auto border border-emerald-500/20">
+              <Shield className="w-6 h-6 text-emerald-400" />
             </div>
             <h4 className="text-lg font-semibold text-white mb-2">{t.features.insured}</h4>
             <p className="text-slate-300">{t.features.insuredDesc}</p>
           </div>
         </motion.div>
       </div>
+      
+      <QuoteModal 
+        isOpen={isQuoteModalOpen} 
+        onClose={() => setIsQuoteModalOpen(false)}
+        language={language}
+        serviceType={selectedService}
+      />
     </section>
   );
 };

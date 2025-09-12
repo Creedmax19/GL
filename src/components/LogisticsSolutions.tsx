@@ -122,12 +122,33 @@ const LogisticsSolutions: React.FC<LogisticsSolutionsProps> = ({ language }) => 
 
   const solutions = [
     {
+      id: 'cleaning',
+      title: language === 'de' ? 'Reinigungsdienste' : 'Cleaning Services',
+      icon: Package,
+      description: language === 'de' 
+        ? 'Professionelle Reinigungsdienste mit sichtbaren Ergebnissen' 
+        : 'Professional cleaning services with visible results',
+      features: [
+        language === 'de' ? 'Vorher/Nachher-Vergleich' : 'Before/After comparison',
+        language === 'de' ? 'Tiefenreinigung' : 'Deep cleaning',
+        language === 'de' ? 'Umweltfreundliche Produkte' : 'Eco-friendly products',
+        language === 'de' ? 'Zufriedenheitsgarantie' : 'Satisfaction guarantee'
+      ],
+      color: 'blue',
+      hasImageComparison: true
+    },
+    {
       id: 'courier',
       title: t.solutions.courier.title,
       icon: Package,
       description: t.solutions.courier.description,
       features: t.solutions.courier.features,
       color: 'emerald',
+      hasImageComparison: true,
+      beforeImage: '/images/L1.jpg',
+      afterImage: '/images/L2.jpg',
+      beforeAlt: language === 'de' ? 'Vor der Zustellung' : 'Before delivery',
+      afterAlt: language === 'de' ? 'Nach der Zustellung' : 'After delivery'
     },
     {
       id: 'domestic',
@@ -136,6 +157,9 @@ const LogisticsSolutions: React.FC<LogisticsSolutionsProps> = ({ language }) => 
       description: t.solutions.domestic.description,
       features: t.solutions.domestic.features,
       color: 'teal',
+      hasImageComparison: false,
+      singleImage: '/images/d2.jpg',
+      singleImageAlt: language === 'de' ? 'Deutschlandweite Zustellung' : 'Domestic Delivery',
     },
     {
       id: 'same-day',
@@ -144,6 +168,9 @@ const LogisticsSolutions: React.FC<LogisticsSolutionsProps> = ({ language }) => 
       description: t.solutions.sameDay.description,
       features: t.solutions.sameDay.features,
       color: 'lime',
+      hasImageComparison: false,
+      singleImage: '/images/d3.jpg',
+      singleImageAlt: language === 'de' ? 'Express-Zustellung' : 'Same-day Delivery',
     },
   ];
 
@@ -234,42 +261,84 @@ const LogisticsSolutions: React.FC<LogisticsSolutionsProps> = ({ language }) => 
                 </div>
 
                 <div className="relative">
-                  {/* Mock Tracking Interface */}
-                  <div className="bg-slate-900 rounded-xl p-6 border border-slate-600">
-                    <div className="flex items-center justify-between mb-4">
-                      <h4 className="text-white font-semibold">{t.tracking.title}</h4>
-                      <div className="flex items-center text-emerald-400">
-                        <div className="w-2 h-2 bg-emerald-400 rounded-full mr-2 animate-pulse"></div>
-                        {t.tracking.active}
+                  {solutions[activeTab].hasImageComparison ? (
+                    <div className="relative h-80 w-full overflow-hidden rounded-xl">
+                      {/* Before Image (Full Width) */}
+                      <div className="absolute inset-0 w-full h-full">
+                        <img 
+                          src={solutions[activeTab].afterImage || "/images/p5.jpg"} 
+                          alt={solutions[activeTab].afterAlt || (language === 'de' ? 'Nach der Reinigung' : 'After cleaning')} 
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      
+                      {/* After Image (Clipped) */}
+                      <div 
+                        className="absolute inset-0 overflow-hidden"
+                        style={{ width: '50%' }}
+                      >
+                        <img 
+                          src={solutions[activeTab].beforeImage || "/images/p6.jpg"} 
+                          alt={solutions[activeTab].beforeAlt || (language === 'de' ? 'Vor der Reinigung' : 'Before cleaning')} 
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      
+                      {/* Slider Handle */}
+                      <div 
+                        className="absolute top-0 bottom-0 w-1 bg-white/50 cursor-ew-resize z-10"
+                        style={{ left: '50%' }}
+                      >
+                        <div className="absolute -left-2 -top-2 -bottom-2 w-5 bg-white rounded-full flex items-center justify-center shadow-lg">
+                          <div className="w-1 h-10 bg-slate-400"></div>
+                        </div>
                       </div>
                     </div>
-                    
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <span className="text-slate-300">{t.tracking.packageId}</span>
-                        <span className="text-white font-mono">#GRN-{Math.random().toString(36).substr(2, 6).toUpperCase()}</span>
+                  ) : solutions[activeTab].singleImage ? (
+                    <div className="relative h-80 w-full overflow-hidden rounded-xl">
+                      <img 
+                        src={solutions[activeTab].singleImage} 
+                        alt={solutions[activeTab].singleImageAlt || ''} 
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <div className="bg-slate-900 rounded-xl p-6 border border-slate-600">
+                      <div className="flex items-center justify-between mb-4">
+                        <h4 className="text-white font-semibold">{t.tracking.title}</h4>
+                        <div className="flex items-center text-emerald-400">
+                          <div className="w-2 h-2 bg-emerald-400 rounded-full mr-2 animate-pulse"></div>
+                          {t.tracking.active}
+                        </div>
                       </div>
                       
-                      <div className="flex items-center justify-between">
-                        <span className="text-slate-300">{t.tracking.status}</span>
-                        <span className="text-emerald-400">{t.tracking.inTransit}</span>
-                      </div>
-                      
-                      <div className="flex items-center justify-between">
-                        <span className="text-slate-300">{t.tracking.eta}</span>
-                        <span className="text-white">2.5 {language === 'de' ? 'Stunden' : 'hours'}</span>
-                      </div>
-                      
-                      <div className="w-full bg-slate-700 rounded-full h-2 mt-4">
-                        <motion.div
-                          className="bg-gradient-to-r from-emerald-500 to-teal-500 h-2 rounded-full"
-                          initial={{ width: '0%' }}
-                          animate={{ width: '65%' }}
-                          transition={{ duration: 2, delay: 0.5 }}
-                        ></motion.div>
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <span className="text-slate-300">{t.tracking.packageId}</span>
+                          <span className="text-white font-mono">#GRN-{Math.random().toString(36).substr(2, 6).toUpperCase()}</span>
+                        </div>
+                        
+                        <div className="flex items-center justify-between">
+                          <span className="text-slate-300">{t.tracking.status}</span>
+                          <span className="text-emerald-400">{t.tracking.inTransit}</span>
+                        </div>
+                        
+                        <div className="flex items-center justify-between">
+                          <span className="text-slate-300">{t.tracking.eta}</span>
+                          <span className="text-white">2.5 {language === 'de' ? 'Stunden' : 'hours'}</span>
+                        </div>
+                        
+                        <div className="w-full bg-slate-700 rounded-full h-2 mt-4">
+                          <motion.div
+                            className="bg-gradient-to-r from-emerald-500 to-teal-500 h-2 rounded-full"
+                            initial={{ width: '0%' }}
+                            animate={{ width: '65%' }}
+                            transition={{ duration: 2, delay: 0.5 }}
+                          ></motion.div>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
             </motion.div>

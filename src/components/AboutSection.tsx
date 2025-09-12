@@ -116,9 +116,9 @@ const AboutSection: React.FC<AboutSectionProps> = ({ language }) => {
   ];
 
   const stats = [
-    { value: '15+', label: t.stats.experience },
-    { value: '10K+', label: t.stats.customers },
-    { value: '25K+', label: t.stats.projects },
+    { value: '3+', label: t.stats.experience },
+    { value: '100+', label: t.stats.customers },
+    { value: '25+', label: t.stats.projects },
     { value: '4.9/5', label: t.stats.rating },
   ];
 

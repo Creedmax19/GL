@@ -8,6 +8,8 @@ import Hero from './components/Hero';
 import ServicesGrid from './components/ServicesGrid';
 import LogisticsSolutions from './components/LogisticsSolutions';
 import CleaningServices from './components/CleaningServices';
+import MovingServices from './components/MovingServices';
+import DeliveryServices from './components/DeliveryServices';
 import AboutSection from './components/AboutSection';
 import Blog from './components/Blog';
 import Testimonials from './components/Testimonials';
@@ -16,6 +18,7 @@ import QuoteModal from './components/QuoteModal';
 import BlogManager from './components/BlogManager';
 import ProtectedRoute from './components/ProtectedRoute';
 import Login from './components/auth/Login';
+import TestSupabase from './components/TestSupabase'; // Import the test component
 
 function AppContent() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
@@ -27,7 +30,7 @@ function AppContent() {
   const handleLanguageChange = (lang: 'de' | 'en') => setLanguage(lang);
 
   return (
-    <div className="min-h-screen bg-slate-900">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900">
       <Router>
         <Routes>
           {/* Public routes */}
@@ -39,6 +42,8 @@ function AppContent() {
           </Route>
           
           {/* Main app route */}
+          <Route path="/test-supabase" element={<TestSupabase />} />
+          
           <Route path="/" element={
             <>
               <NavigationHeader 
@@ -49,6 +54,8 @@ function AppContent() {
               />
               <Hero onQuoteClick={openQuoteModal} language={language} />
               <ServicesGrid language={language} />
+              <MovingServices language={language} />
+              <DeliveryServices language={language} />
               <LogisticsSolutions language={language} />
               <CleaningServices language={language} />
               <AboutSection language={language} />

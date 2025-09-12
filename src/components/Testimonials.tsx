@@ -262,7 +262,7 @@ const Testimonials: React.FC<TestimonialsProps> = ({ language }) => {
             <p className="text-slate-300">{t.stats.satisfaction}</p>
           </div>
           <div className="text-center">
-            <h3 className="text-3xl font-bold text-emerald-400 mb-2">25K+</h3>
+            <h3 className="text-3xl font-bold text-emerald-400 mb-2">100+</h3>
             <p className="text-slate-300">{t.stats.customers}</p>
           </div>
           <div className="text-center">

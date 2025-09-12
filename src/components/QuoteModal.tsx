@@ -5,14 +5,16 @@ import { X, Package, MapPin, Calendar, User, Mail, Phone, MessageSquare } from '
 interface QuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
+  language: 'de' | 'en';
+  serviceType?: string;
 }
 
-const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
+const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, language, serviceType: initialServiceType = '' }) => {
   const [formData, setFormData] = useState({
     customerName: '',
     customerEmail: '',
     customerPhone: '',
-    serviceType: '',
+    serviceType: initialServiceType,
     location: '',
     preferredDate: '',
     // Additional fields for other services
